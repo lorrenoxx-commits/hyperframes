@@ -5,7 +5,7 @@
         --voice episodes/ep/audio/voice.wav --sfx episodes/ep/audio/sfx.wav \
         --out episodes/ep/audio/mix.wav
 
-Réglages (dB) : --music-db -20 (le morceau est mixé à -9 LUFS), --sfx-db -7.1, --voice-db 0.
+Réglages (dB) : --music-db -20 (le morceau est mixé à -9 LUFS), --sfx-db -11.5, --voice-db 0.
 La musique baisse encore un peu quand la voix parle (sidechain), puis fond au noir avec l'outro.
 Sortie normalisée à -14 LUFS, crête -1,5 dB.
 """
@@ -19,7 +19,7 @@ p.add_argument("--voice")
 p.add_argument("--sfx")
 p.add_argument("--out", required=True)
 p.add_argument("--music-db", type=float, default=-20)
-p.add_argument("--sfx-db", type=float, default=-7.1)
+p.add_argument("--sfx-db", type=float, default=-11.5)
 p.add_argument("--voice-db", type=float, default=0)
 p.add_argument("--music-start", type=float, default=0.0, help="position de départ dans le morceau (s)")
 a = p.parse_args()

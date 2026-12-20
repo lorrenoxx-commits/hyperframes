@@ -38,6 +38,22 @@
   const fmtNum = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
 
   // ---------- préparation ----------
+  // EP.speed : accélère tout le montage (les temps du fichier restent ceux de la voix non accélérée ;
+  // la voix doit recevoir le même atempo). Les durées d'animation (entrées, compteurs, outro) ne changent pas.
+  const SPEED = EP.speed || 1;
+  if (SPEED !== 1) {
+    const TIME_KEYS = ["t", "t0", "t1", "at", "strike", "shrinkAt"];
+    const scale = (o) => {
+      if (Array.isArray(o)) return o.forEach(scale);
+      if (!o || typeof o !== "object") return;
+      for (const k of Object.keys(o)) {
+        if (TIME_KEYS.includes(k) && typeof o[k] === "number") o[k] /= SPEED;
+        else if (k !== "roll") scale(o[k]);
+      }
+    };
+    scale(EP.shots);
+    if (EP.outro && EP.outro.t != null) EP.outro.t /= SPEED;
+  }
   const shots = EP.shots.slice().sort((a, b) => a.t0 - b.t0);
   const lastEnd = shots.length ? shots[shots.length - 1].t1 : 0;
   const outroT = EP.outro === false ? null : (EP.outro && EP.outro.t != null ? EP.outro.t : lastEnd);
@@ -176,7 +192,7 @@
     const sc = lerp(k.from || 1.45, 1, outPow(pin)) * (1 + (k.grow != null ? k.grow : 0.07) * clamp((t - k.t) / life));
     let blur = lerp(16, 0, outPow(pin));
     if (k.defocus) blur += 11 * clamp(((t - k.t) / life - 0.45) / 0.4);
-    const [jx, jy, jr] = jit(t, 1000 + shot._i * 31 + idx, k.shake != null ? k.shake : 4);
+    const [jx, jy, jr] = jit(t, 1000 + shot._i * 31 + idx, k.shake != null ? k.shake : 3.2);
     kwEl.style.transform = `translate(${jx}px,${jy}px) rotate(${jr}deg) scale(${sc})`;
     kwEl.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "none";
     kwEl.style.opacity = clamp(pin * 4);
@@ -200,7 +216,7 @@
     if (!widths) measure();
     outroEl.style.opacity = clamp(u / 0.15);
     const sc = lerp(1.12, 1, outPow(u / 0.18));
-    const [jx, jy, jr] = jit(u + 500, 4242, 3);
+    const [jx, jy, jr] = jit(u + 500, 4242, 2.4);
     word.style.transform = `translate(${jx}px,${jy}px) rotate(${jr}deg) scale(${sc})`;
     spans.forEach((s, i) => { s.style.width = widths[i] + "px"; s.style.opacity = 1; s.style.transform = "none"; });
     DROPS.forEach(([i, t0]) => {
@@ -297,7 +313,7 @@
       cd.style.left = (c.left != null ? c.left : 220) + "px";
       cd.style.top = (c.top != null ? c.top : 1480) + "px";
       cd.style.opacity = clamp(p * 2);
-      const [jx, jy] = jit(t, 1200 + shot._i, 1.5);
+      const [jx, jy] = jit(t, 1200 + shot._i, 1.2);
       cd.style.transform = `translate(${jx}px,${jy + lerp(40, 0, outPow(p))}px)`;
     } else cd.style.opacity = 0;
 

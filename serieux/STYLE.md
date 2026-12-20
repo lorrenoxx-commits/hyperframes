@@ -23,6 +23,7 @@ Cette fiche est la référence : toute nouvelle vidéo la respecte sans qu'on ai
 
 - **Entrée de chaque mot** : arrive grossi (×1,45) et flou, devient net et se pose en 0,17 s.
 - **Tremblement permanent** : le texte bouge de quelques pixels par à-coups (12 fois par seconde), jamais immobile.
+  Amplitude 3,2 px (réduite de 20 % à la demande du propriétaire).
 - **Grossissement lent** pendant toute la durée du mot (+7 %).
 - **Texte derrière la tête** (`behind: true`) : la tête du personnage détouré passe devant les lettres.
 - **Flou de mise au point** possible en fin de mot (`defocus: true`).
@@ -49,13 +50,14 @@ puis fondu rapide au noir. 2,4 s. Sons : coup à 0 s, barre à 0,95 s, coup à 1
 
 - **Voix off** : ElevenLabs, voix « Adrien » (`NJGktYrreZwyjxhPOpIz`), modèle eleven_v4, 2 prises, on garde la meilleure.
   Ton : `[formal, serious, low and measured, like a television news anchor, with tension]`. Nombres écrits en toutes lettres.
-  Si la prise est longue : `atempo=1.04`. Minutage des mots : transcription ElevenLabs (scribe).
+  Si la prise est longue : `atempo=1.04`. **Vitesse ×1,2 sur tout le montage** (demande du propriétaire) :
+  `speed: 1.2` dans `shots.js` (minuté sur la voix non accélérée) et `atempo=1.2` sur la voix ; la musique reste à vitesse normale. Minutage des mots : transcription ElevenLabs (scribe).
 - **Musique de fond** : « Matryoshka II » (drenchrome), **sur toutes les vidéos**, qui démarre à 0:00 du morceau dès la
   première seconde de la vidéo. Fichier attendu : `assets/music/Matryoshka_II.mp3` (non versionné, voir README).
   Le morceau est mixé fort (−9 LUFS) : on le baisse de 20 dB, il baisse encore sous la voix, et fond avec l'outro.
 - **Voix nettement devant** la musique et les effets (demande répétée du propriétaire).
 - **Effets** synthétisés (`tools/sfx.py`) : whoosh + coup sur chaque mot, pop sur les photos, tic sur les cartes,
-  grésillements de la lampe. Discrets : -7,1 dB dans `tools/mix.py` (baissés de 30 % à la demande du propriétaire).
+  grésillements de la lampe. Discrets : −11,5 dB dans `tools/mix.py` (baissés de 30 %, puis encore de 40 %, à la demande du propriétaire).
 - Sortie à −14 LUFS, crête −1,5 dB.
 
 ## Écriture

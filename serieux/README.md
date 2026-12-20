@@ -55,6 +55,7 @@ Temps en secondes, absolus. Chemins d'images relatifs au dossier de l'épisode.
 ```js
 window.EP = {
   // outro: { t: 101.5 },  // par défaut : à la fin du dernier plan ; outro: false pour l'enlever
+  speed: 1.2,             // accélère tout le montage ; temps écrits sur la voix non accélérée, voix : atempo=1.2
   shots: [
     {
       t0: 0, t1: 3.4,

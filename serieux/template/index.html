@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SERIEUX?! — moteur</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="plate"><img alt=""></div>
+  <div id="pfade"></div>
+  <div id="kwBack" class="kwLayer"></div>
+  <div id="subj"><img alt=""></div>
+  <div id="inset"><img alt=""></div>
+  <div id="obj"><img alt=""></div>
+  <div id="kwFront" class="kwLayer"></div>
+  <div id="card"><div class="hd"></div><div class="tx"></div></div>
+  <div id="outro"><div class="word"></div></div>
+  <div id="black"></div>
+</div>
+<script>
+  // L'épisode est passé en paramètre : index.html?ep=../episodes/mon-episode/shots.js
+  const ep = new URLSearchParams(location.search).get('ep') || 'shots.example.js';
+  document.write('<script src="' + ep + '"><\/script>');
+</script>
+<script src="engine.js"></script>
+</body>
+</html>

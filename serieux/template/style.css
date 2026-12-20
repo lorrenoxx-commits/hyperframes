@@ -1,0 +1,60 @@
+@font-face { font-family: "Bebas"; src: url("fonts/BebasNeue-Regular.ttf"); }
+@font-face { font-family: "InterSB"; src: url("fonts/Inter-SemiBold.otf"); }
+
+:root {
+  --navy: #0c1d43;
+  --ink: #eef2ff;
+}
+html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+#stage {
+  position: relative; width: 1080px; height: 1920px; overflow: hidden;
+  background: var(--navy);
+}
+#stage > div { position: absolute; inset: 0; }
+
+/* Fond bleu marine : halo plus clair en haut au centre, vignette sur les bords. */
+#bg {
+  background:
+    radial-gradient(ellipse 70% 42% at 50% 20%, #2a4c95 0%, #18326c 38%, rgba(12,29,67,0) 75%),
+    radial-gradient(ellipse 120% 90% at 50% 45%, #10255a 0%, #0c1d43 55%, #050c22 100%);
+}
+
+#plate img, #subj img, #inset img, #obj img { position: absolute; display: block; will-change: transform, filter; }
+#plate img { left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 45%; }
+/* Dégradé qui garde le haut lisible au-dessus d'une photo plein cadre. */
+#pfade {
+  background: linear-gradient(180deg, rgba(8,20,52,.88) 0%, rgba(8,20,52,.55) 22%, rgba(8,20,52,0) 45%, rgba(5,12,34,0) 70%, rgba(5,12,34,.7) 100%);
+}
+#subj img { transform-origin: 50% 100%; }
+#inset img {
+  box-sizing: border-box; border: 10px solid #eef2fb;
+  box-shadow: 0 30px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.25);
+}
+#obj img { filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }
+
+.kwLayer { pointer-events: none; }
+.kw {
+  position: absolute; left: 0; right: 0; text-align: center;
+  font-family: "Bebas"; color: var(--ink); line-height: .92; letter-spacing: .5px;
+  text-shadow: 0 6px 30px rgba(0,0,0,.35);
+  transform-origin: 50% 50%; white-space: nowrap;
+}
+.kw .sub {
+  display: block; margin-top: 26px; font-family: "InterSB"; font-size: 30px;
+  letter-spacing: 0; line-height: 1.2; color: rgba(225,233,252,.82); text-shadow: none;
+}
+.kw .strike { position: absolute; left: 0; height: 12px; background: var(--ink); top: 46%; }
+
+#stage > #card {
+  left: auto; right: auto; top: auto; bottom: auto; inset: auto;
+  width: 640px; padding: 18px 24px 22px; box-sizing: border-box;
+  background: rgba(232,238,252,.94); border-radius: 6px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.45); opacity: 0;
+}
+#card .hd { font-family: "InterSB"; font-size: 22px; color: #4a5878; margin-bottom: 8px; }
+#card .tx { font-family: "InterSB"; font-size: 32px; color: #0c1d43; line-height: 1.25; }
+
+#outro { display: flex; align-items: center; justify-content: center; opacity: 0; }
+#outro .word { font-family: "Bebas"; font-size: 250px; color: var(--ink); white-space: nowrap; line-height: 1; }
+#outro .word span { display: inline-block; overflow: hidden; vertical-align: top; }
+#black { background: #000; opacity: 0; }

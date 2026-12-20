@@ -1,0 +1,7 @@
+# Épisodes : photos de presse, voix et rendus restent hors du dépôt (public).
+episodes/*
+!episodes/.gitkeep
+# Musique de fond : droits d'auteur, à déposer localement.
+assets/music/*
+!assets/music/.gitkeep
+__pycache__/

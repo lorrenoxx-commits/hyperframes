@@ -1,0 +1,78 @@
+# SERIEUX?! — fiche de style de la série
+
+Vidéos verticales « dossier » en français sur une affaire qui a choqué la France.
+Cette fiche est la référence : toute nouvelle vidéo la respecte sans qu'on ait à le redemander.
+
+## Format
+
+- 9:16, 1080×1920, 30 i/s. Durée visée : 90 à 105 s, outro comprise.
+- Fond **bleu marine** (#0C1D43) avec un halo plus clair en haut au centre et une vignette sombre sur les bords.
+  Toujours bleu marine (les premiers épisodes en rouge sont abandonnés).
+- Toutes les photos sont virées au bleu (`tools/grade.py`) : personnages détourés, photos plein cadre assombries,
+  photos encadrées blanches légèrement inclinées, objets détourés.
+
+## Typographie
+
+- Mots-clés : **Bebas Neue**, blanc (#EEF2FF), majuscules, centrés en haut de l'écran, 1 à 3 lignes.
+- Sous-titre discret sous le mot-clé : Inter SemiBold 30 px, blanc à 82 %.
+- Cartes citation : carte blanche, petit en-tête gris (« Message reçu par… ») et la phrase en bleu marine.
+
+## Mouvement (inspiré des montages @notrichyet.film)
+
+- **Entrée de chaque mot** : arrive grossi (×1,45) et flou, devient net et se pose en 0,17 s.
+- **Tremblement permanent** : le texte bouge de quelques pixels par à-coups (12 fois par seconde), jamais immobile.
+- **Grossissement lent** pendant toute la durée du mot (+7 %).
+- **Texte derrière la tête** (`behind: true`) : la tête du personnage détouré passe devant les lettres.
+- **Flou de mise au point** possible en fin de mot (`defocus: true`).
+- **Compteurs** qui défilent pour les chiffres (`roll`), **barre** qui raye un mot (`strike`).
+- **Coupes sèches** entre les mots, calées sur la voix.
+- Photos : apparition avec rebond (photo encadrée, objet), réduction en cours de plan (`shrinkAt`),
+  plein cadre avec zoom lent et léger tremblement.
+
+## La lampe qui déconne (personnages)
+
+Chaque personnage détouré est éclairé comme par une lampe défectueuse :
+- à l'apparition, 2 à 4 clignotements irréguliers (allumé / éteint / à moitié) avant de tenir, avec un petit sursaut de lumière ;
+- pendant le plan, des défaillances au hasard (coupure brève, baisse, double flash) toutes les 1 à 3 s ;
+- à l'extinction (`m: "D"`), la lumière lutte puis le personnage retombe en silhouette sombre.
+Le hasard est graine (`seed`) : chaque personnage a son propre motif, identique à chaque rendu.
+Chaque clignotement a son grésillement électrique discret dans le son.
+
+## Outro (sur chaque vidéo)
+
+« SERIEUX? » apparaît, les lettres E, I, E, U s'effacent en clignotant, il reste « SRX? », le « ! » tombe,
+puis fondu rapide au noir. 2,4 s. Sons : coup à 0 s, barre à 0,95 s, coup à 1,38 s. Le moteur l'ajoute tout seul.
+
+## Son
+
+- **Voix off** : ElevenLabs, voix « Adrien » (`NJGktYrreZwyjxhPOpIz`), modèle eleven_v4, 2 prises, on garde la meilleure.
+  Ton : `[formal, serious, low and measured, like a television news anchor, with tension]`. Nombres écrits en toutes lettres.
+  Si la prise est longue : `atempo=1.04`. Minutage des mots : transcription ElevenLabs (scribe).
+- **Musique de fond** : « Matryoshka II » (drenchrome), **sur toutes les vidéos**, qui démarre à 0:00 du morceau dès la
+  première seconde de la vidéo. Fichier attendu : `assets/music/Matryoshka_II.mp3` (non versionné, voir README).
+  Le morceau est mixé fort (−9 LUFS) : on le baisse de 20 dB, il baisse encore sous la voix, et fond avec l'outro.
+- **Voix nettement devant** la musique et les effets (demande répétée du propriétaire).
+- **Effets** synthétisés (`tools/sfx.py`) : whoosh + coup sur chaque mot, pop sur les photos, tic sur les cartes,
+  grésillements de la lampe. Discrets.
+- Sortie à −14 LUFS, crête −1,5 dB.
+
+## Écriture
+
+- **Accroche CHOC** dès la première phrase : le spectateur doit être pris en une seconde.
+- **Faits vérifiés et croustillants** : chaque fait vient d'une source de presse. Ce qui n'est pas confirmé sort du script.
+- **Chaque phrase relance** : elle doit donner envie d'entendre la suivante (chiffre fort, détail inattendu, retournement).
+- Prudence juridique : « selon », « mis en examen », « présumé innocent », « condamné en appel, pas définitif ».
+- Fin : une **question à deux choix**, puis « Réponds dans le sondage ».
+- Sujets récents (5 ans maximum), qui ont marqué la France.
+
+## Méthode de travail
+
+1. Recherche, puis script (tableau voix off / mot à l'écran) avec les sources. Le propriétaire valide le script.
+2. Liste de photos numérotées (une par passage, aucune réutilisée). Il les envoie par groupes, dans l'ordre.
+3. Production uniquement quand toutes les photos sont arrivées.
+4. Vérifications avant envoi : planche de contact de tous les plans, durée, volume (−14 LUFS), outro présente.
+
+## Épisodes réalisés
+
+Jason (GTA VI), Dieudonné, DSK, Bardella, Rédoine Faïd, Benzema, Jack Lang, Booba vs Magali Berdah.
+En préparation : Sarkozy, « condamné… mais libre » (financement libyen).

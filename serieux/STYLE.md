@@ -8,6 +8,8 @@ Cette fiche est la référence : toute nouvelle vidéo la respecte sans qu'on ai
 - 9:16, 1080×1920, 30 i/s. Durée visée : 90 à 105 s, outro comprise.
 - Fond **bleu marine** (#0C1D43) avec un halo plus clair en haut au centre et une vignette sombre sur les bords.
   Toujours bleu marine (les premiers épisodes en rouge sont abandonnés).
+- Détourage BiRefNet (portrait pour les personnes, general pour les objets) avec nettoyage des contours ;
+  chaque détourage est contrôlé à l'œil (`grade.py check`) avant le montage.
 - Toutes les photos sont virées au bleu (`tools/grade.py`) : personnages détourés, photos plein cadre assombries,
   photos encadrées blanches légèrement inclinées, objets détourés.
 
@@ -53,7 +55,7 @@ puis fondu rapide au noir. 2,4 s. Sons : coup à 0 s, barre à 0,95 s, coup à 1
   Le morceau est mixé fort (−9 LUFS) : on le baisse de 20 dB, il baisse encore sous la voix, et fond avec l'outro.
 - **Voix nettement devant** la musique et les effets (demande répétée du propriétaire).
 - **Effets** synthétisés (`tools/sfx.py`) : whoosh + coup sur chaque mot, pop sur les photos, tic sur les cartes,
-  grésillements de la lampe. Discrets.
+  grésillements de la lampe. Discrets : -7,1 dB dans `tools/mix.py` (baissés de 30 % à la demande du propriétaire).
 - Sortie à −14 LUFS, crête −1,5 dB.
 
 ## Écriture

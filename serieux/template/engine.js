@@ -215,9 +215,7 @@
   function renderOutro(u) {
     if (!widths) measure();
     outroEl.style.opacity = clamp(u / 0.15);
-    const sc = lerp(1.12, 1, outPow(u / 0.18));
-    const [jx, jy, jr] = jit(u + 500, 4242, 2.4);
-    word.style.transform = `translate(${jx}px,${jy}px) rotate(${jr}deg) scale(${sc})`;
+    word.style.transform = "none"; // texte fixe : ni tremblement, ni zoom (demande du propriétaire)
     spans.forEach((s, i) => { s.style.width = widths[i] + "px"; s.style.opacity = 1; s.style.transform = "none"; });
     DROPS.forEach(([i, t0]) => {
       const p = (u - t0) / 0.14;
@@ -228,7 +226,7 @@
     const bang = spans[8], pb = (u - 1.38) / 0.16;
     bang.style.width = widths[8] * outPow(pb * 1.6, 3) + "px";
     bang.style.opacity = clamp(pb * 3);
-    bang.style.transform = `translateY(${lerp(-70, 0, outBack(pb))}px)`;
+    bang.style.transform = "none";
     black.style.opacity = clamp((u - (OUTRO_DUR - 0.25)) / 0.25);
   }
 

@@ -5,7 +5,7 @@ Cette fiche est la référence : toute nouvelle vidéo la respecte sans qu'on ai
 
 ## Format
 
-- 9:16, 1080×1920, 30 i/s. Durée visée : 90 à 105 s, outro comprise.
+- 9:16, 1080×1920, 30 i/s. Durée visée : celle que demande le propriétaire pour chaque épisode (1 min pour Morandini, 30 s pour les tests antidrogue), outro comprise.
 - Fond **bleu marine** (#0C1D43) avec un halo plus clair en haut au centre et une vignette sombre sur les bords.
   Toujours bleu marine (les premiers épisodes en rouge sont abandonnés).
 - Détourage BiRefNet (portrait pour les personnes, general pour les objets) avec nettoyage des contours ;
@@ -43,8 +43,9 @@ Chaque clignotement a son grésillement électrique discret dans le son.
 
 ## Outro (sur chaque vidéo)
 
-« SERIEUX? » apparaît, les lettres E, I, E, U s'effacent en clignotant, il reste « SRX? », le « ! » tombe,
-puis fondu rapide au noir. 2,4 s. Sons : coup à 0 s, barre à 0,95 s, coup à 1,38 s. Le moteur l'ajoute tout seul.
+« SERIEUX? » apparaît, les lettres E, I, E, U s'effacent en clignotant, il reste « SRX? », le « ! » apparaît,
+puis fondu rapide au noir. Le texte reste parfaitement fixe : ni tremblement, ni zoom, ni « ! » qui tombe
+(demande du propriétaire). 2,4 s. Sons : coup à 0 s, barre à 0,95 s, coup à 1,38 s. Le moteur l'ajoute tout seul.
 
 ## Son
 

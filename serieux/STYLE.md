@@ -57,7 +57,7 @@ puis fondu rapide au noir. 2,4 s. Sons : coup à 0 s, barre à 0,95 s, coup à 1
   Le morceau est mixé fort (−9 LUFS) : on le baisse de 20 dB, il baisse encore sous la voix, et fond avec l'outro.
 - **Voix nettement devant** la musique et les effets (demande répétée du propriétaire).
 - **Effets** synthétisés (`tools/sfx.py`) : whoosh + coup sur chaque mot, pop sur les photos, tic sur les cartes,
-  grésillements de la lampe. Discrets : −11,5 dB dans `tools/mix.py` (baissés de 30 %, puis encore de 40 %, à la demande du propriétaire).
+  grésillements de la lampe. Discrets : −17,5 dB dans `tools/mix.py` (baissés de 30 %, puis de 40 %, puis encore de 6 dB, à la demande du propriétaire).
 - Sortie à −14 LUFS, crête −1,5 dB.
 
 ## Écriture

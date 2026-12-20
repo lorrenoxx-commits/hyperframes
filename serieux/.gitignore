@@ -5,3 +5,4 @@ episodes/*
 assets/music/*
 !assets/music/.gitkeep
 __pycache__/
+assets/logo/

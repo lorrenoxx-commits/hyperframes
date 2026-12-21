@@ -54,6 +54,15 @@ html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
 #card .hd { font-family: "InterSB"; font-size: 22px; color: #4a5878; margin-bottom: 8px; }
 #card .tx { font-family: "InterSB"; font-size: 32px; color: #0c1d43; line-height: 1.25; }
 
+/* Écran des sources, 2 s avant l'outro, sur le même fond. */
+#sources { display: flex; align-items: center; justify-content: center; opacity: 0;
+  background: url(outro_bg.jpg) center / cover; }
+#sources .in { width: 920px; text-align: center; color: var(--ink); }
+#sources .hd { font-family: "Bebas"; font-size: 92px; line-height: 1; letter-spacing: 10px; text-indent: 10px; color: rgba(225,233,252,.7); margin-bottom: 56px; }
+#sources .row { margin-bottom: 34px; }
+#sources .n { font-family: "Bebas"; font-size: 118px; line-height: .95; }
+#sources .d { font-family: "InterSB"; font-size: 34px; line-height: 1.25; color: rgba(225,233,252,.82); margin-top: 4px; }
+
 #outro { display: flex; align-items: center; justify-content: center; opacity: 0;
   background: url(outro_bg.jpg) center / cover; } /* fond relevé sur l'outro de référence */
 #outro .word { font-family: "Bebas"; font-size: 291px; color: var(--ink); white-space: nowrap; line-height: 1; }

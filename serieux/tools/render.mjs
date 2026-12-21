@@ -36,6 +36,7 @@ async function openPage() {
   try { await page.evaluate(() => window.__ready); } catch (e) { errors.push(String(e)); }
   if (errors.length) { console.error("Erreurs dans la page :\n" + errors.join("\n")); await browser.close(); process.exit(1); }
   const duration = await page.evaluate(() => window.EP_DURATION);
+  if (!args.part && await page.evaluate(() => window.EP_NO_SOURCES)) console.error("ATTENTION : EP.sources est vide, l'écran des sources (obligatoire sur chaque vidéo) manque.");
   return { browser, page, duration };
 }
 

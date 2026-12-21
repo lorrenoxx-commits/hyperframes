@@ -56,8 +56,13 @@
   }
   const shots = EP.shots.slice().sort((a, b) => a.t0 - b.t0);
   const lastEnd = shots.length ? shots[shots.length - 1].t1 : 0;
-  const outroT = EP.outro === false ? null : (EP.outro && EP.outro.t != null ? EP.outro.t : lastEnd);
-  const DURATION = outroT == null ? lastEnd : outroT + OUTRO_DUR;
+  const bodyEnd = EP.outro && EP.outro.t != null ? EP.outro.t : lastEnd;
+  // Écran des sources : 2 s (durée réelle, jamais accélérée) entre la fin du récit et l'outro.
+  const sources = Array.isArray(EP.sources) ? EP.sources : [];
+  const SRC_DUR = sources.length ? 2 : 0;
+  const srcT = SRC_DUR ? bodyEnd : null;
+  const outroT = EP.outro === false ? null : bodyEnd + SRC_DUR;
+  const DURATION = outroT == null ? lastEnd + SRC_DUR : outroT + OUTRO_DUR;
 
   // Lampe qui déconne : niveaux de luminosité précalculés pour chaque personnage.
   function buildLamp(shot, idx) {
@@ -203,6 +208,26 @@
     }
   }
 
+  // ---------- écran des sources ----------
+  // EP.sources : ["Franceinfo", { n: "Actu-Juridique", d: "compte rendu du procès" }, …] (7 au plus pour rester lisible)
+  const srcEl = $("sources"), srcList = srcEl.querySelector(".list");
+  const srcRows = sources.map((s) => {
+    const row = document.createElement("div"); row.className = "row";
+    const n = document.createElement("div"); n.className = "n"; n.textContent = typeof s === "string" ? s : s.n; row.appendChild(n);
+    if (s.d) { const d = document.createElement("div"); d.className = "d"; d.textContent = s.d; row.appendChild(d); }
+    srcList.appendChild(row);
+    return row;
+  });
+  function renderSources(u) {
+    srcEl.style.opacity = 1;
+    srcEl.querySelector(".in").style.transform = `scale(${lerp(1, 1.025, clamp(u / SRC_DUR))})`;
+    [srcEl.querySelector(".hd"), ...srcRows].forEach((r, i) => {
+      const p = outPow((u - i * 0.035) / 0.2);
+      r.style.opacity = p;
+      r.style.transform = `translateY(${lerp(26, 0, p)}px)`;
+    });
+  }
+
   // ---------- outro SERIEUX? -> SRX?! ----------
   const outroEl = $("outro"), word = outroEl.querySelector(".word"), black = $("black");
   const LETTERS = "SERIEUX?!".split("");
@@ -248,7 +273,8 @@
   }
   function seek(t) {
     const inOutro = outroT != null && t >= outroT;
-    const shot = inOutro ? null : shots.find((s) => t >= s.t0 && t < s.t1) || null;
+    const inSrc = srcT != null && t >= srcT && t < srcT + SRC_DUR;
+    const shot = inOutro || inSrc ? null : shots.find((s) => t >= s.t0 && t < s.t1) || null;
 
     // photo plein cadre
     const pl = shot && shot.plate;
@@ -327,6 +353,7 @@
       cd.style.transform = `translate(${jx}px,${jy + lerp(40, 0, outPow(p))}px)`;
     } else cd.style.opacity = 0;
 
+    if (inSrc) renderSources(t - srcT); else srcEl.style.opacity = 0;
     if (inOutro) renderOutro(t - outroT);
     else { outroEl.style.opacity = 0; black.style.opacity = 0; }
   }
@@ -346,12 +373,14 @@
       if (s.card) ev.push({ t: s.card.t, k: "tick", v: 1 });
       if (s._lamp) s._lamp.ev.forEach((e) => { if (e.t < s.t1) ev.push(e); });
     });
+    if (srcT != null) ev.push({ t: srcT, k: "tick", v: 1 });
     if (outroT != null) ev.push({ t: outroT, k: "hit", v: 1 }, { t: outroT + 0.95, k: "strike", v: 1 }, { t: outroT + 1.333, k: "hit", v: 1 });
     return ev.sort((a, b) => a.t - b.t);
   }
 
   window.seek = seek;
   window.EP_DURATION = DURATION;
+  window.EP_NO_SOURCES = !sources.length;
   window.sfxEvents = sfxEvents;
   // le fond de l'outro est une image CSS : la charger avant la première capture
   const outroBg = new Image(); outroBg.src = "outro_bg.jpg";

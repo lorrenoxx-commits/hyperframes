@@ -41,6 +41,12 @@ Chaque personnage détouré est éclairé comme par une lampe défectueuse :
 Le hasard est graine (`seed`) : chaque personnage a son propre motif, identique à chaque rendu.
 Chaque clignotement a son grésillement électrique discret dans le son.
 
+## Écran des sources (sur chaque vidéo)
+
+Entre la fin du récit et l'outro, pendant **2 secondes** (durée réelle, jamais accélérée) : « SOURCES » puis les noms des médias
+qui ont servi à vérifier le script, en Bebas Neue, sur le fond de l'outro. Texte stable pour rester lisible, 7 sources au plus.
+Se remplit avec `sources: [...]` dans `shots.js` ; `render.mjs` avertit si la liste est vide.
+
 ## Outro (sur chaque vidéo)
 
 Calquée image par image sur l'outro de référence du propriétaire (vidéo Benzema), 2,33 s à 30 i/s, mouvement fluide, aucun tremblement :
@@ -78,7 +84,7 @@ Bebas Neue 291 px, fond `template/outro_bg.jpg` relevé sur la référence. Sons
 1. Recherche, puis script (tableau voix off / mot à l'écran) avec les sources. Le propriétaire valide le script.
 2. Liste de photos numérotées (une par passage, aucune réutilisée). Il les envoie par groupes, dans l'ordre.
 3. Production uniquement quand toutes les photos sont arrivées.
-4. Vérifications avant envoi : planche de contact de tous les plans, durée, volume (−14 LUFS), outro présente.
+4. Vérifications avant envoi : planche de contact de tous les plans, durée, volume (−14 LUFS), écran des sources et outro présents.
 
 ## Épisodes réalisés
 

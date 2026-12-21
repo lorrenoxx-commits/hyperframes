@@ -43,9 +43,12 @@ Chaque clignotement a son grésillement électrique discret dans le son.
 
 ## Outro (sur chaque vidéo)
 
-« SERIEUX? » apparaît, les lettres E, I, E, U s'effacent en clignotant, il reste « SRX? », le « ! » apparaît,
-puis fondu rapide au noir. Le texte reste parfaitement fixe : ni tremblement, ni zoom, ni « ! » qui tombe
-(demande du propriétaire). 2,4 s. Sons : coup à 0 s, barre à 0,95 s, coup à 1,38 s. Le moteur l'ajoute tout seul.
+Calquée image par image sur l'outro de référence du propriétaire (vidéo Benzema), 2,33 s à 30 i/s, mouvement fluide, aucun tremblement :
+- « SERIEUX? » entre en 0,13 s (1,05 -> 0,96, opacité 0,75 -> 1), puis grossit lentement et régulièrement jusqu'à 1 (0,9 s) ;
+- à 0,95 s, E, I, E, U se compriment en largeur et s'estompent, décalés d'environ une image, et les lettres restantes se resserrent (fin vers 1,3 s) ;
+- à 1,33 s, le « ! » entre étiré en hauteur (1,5 -> 1) pendant que le mot fait un petit bond (1,053) et revient à 1 en 0,2 s ;
+- tout reste fixe, puis fondu au noir de 2,14 à 2,33 s.
+Bebas Neue 291 px, fond `template/outro_bg.jpg` relevé sur la référence. Sons : coup à 0 s, barre à 0,95 s, coup à 1,33 s. Le moteur l'ajoute tout seul.
 
 ## Son
 

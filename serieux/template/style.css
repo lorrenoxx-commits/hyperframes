@@ -54,7 +54,8 @@ html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
 #card .hd { font-family: "InterSB"; font-size: 22px; color: #4a5878; margin-bottom: 8px; }
 #card .tx { font-family: "InterSB"; font-size: 32px; color: #0c1d43; line-height: 1.25; }
 
-#outro { display: flex; align-items: center; justify-content: center; opacity: 0; }
-#outro .word { font-family: "Bebas"; font-size: 250px; color: var(--ink); white-space: nowrap; line-height: 1; }
-#outro .word span { display: inline-block; overflow: hidden; vertical-align: top; }
+#outro { display: flex; align-items: center; justify-content: center; opacity: 0;
+  background: url(outro_bg.jpg) center / cover; } /* fond relevé sur l'outro de référence */
+#outro .word { font-family: "Bebas"; font-size: 291px; color: var(--ink); white-space: nowrap; line-height: 1; }
+#outro .word span { display: inline-block; overflow: hidden; vertical-align: top; transform-origin: 50% 50%; }
 #black { background: #000; opacity: 0; }

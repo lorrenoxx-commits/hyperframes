@@ -209,25 +209,37 @@
   const spans = LETTERS.map((c) => { const s = document.createElement("span"); s.textContent = c; word.appendChild(s); return s; });
   let widths = null;
   function measure() { widths = spans.map((s) => s.getBoundingClientRect().width); }
-  // lettres qui s'effacent : index, début
-  const DROPS = [[1, 0.95], [3, 0.95], [4, 1.1], [5, 1.2]];
-  const FLICK = [1, 0.15, 1, 0, 0.7, 0];
+  // Calqué image par image sur l'outro de référence (benzema_dossier.mov, 30 i/s) :
+  // entrée 1,05 -> 0,962 en 0,13 s, puis lente croissance continue jusqu'à 1 (0,9 s) ;
+  // E, I, E, U se compriment et s'estompent en douceur, décalés d'une image ou deux ;
+  // le « ! » entre étiré en hauteur (1,5 -> 1) pendant que le mot fait un petit bond (1,053) ;
+  // tout est fixe ensuite, puis fondu au noir. Aucun tremblement.
+  const DROPS = [[1, 0.95], [3, 0.99], [4, 1.04], [5, 1.1]]; // index, début (s)
+  const DROP_DUR = 0.17, BANG = 1.333;
+  const smooth = (p) => { p = clamp(p); return p * p * (3 - 2 * p); };
   function renderOutro(u) {
     if (!widths) measure();
-    outroEl.style.opacity = clamp(u / 0.15);
-    word.style.transform = "none"; // texte fixe : ni tremblement, ni zoom (demande du propriétaire)
+    outroEl.style.opacity = 1;
+    word.style.opacity = lerp(0.75, 1, clamp(u / 0.07));
+    let sc = u < 0.133 ? lerp(1.05, 0.962, outPow(u / 0.133, 3)) : lerp(0.962, 1, clamp((u - 0.133) / 0.767));
+    const v = u - BANG;
+    if (v > 0) sc *= v < 0.08 ? 1 + 0.053 * outPow(v / 0.08, 2) : v < 0.11 ? 1.053 : 1 + 0.053 * (1 - smooth((v - 0.11) / 0.09));
+    word.style.transform = `scale(${sc})`;
     spans.forEach((s, i) => { s.style.width = widths[i] + "px"; s.style.opacity = 1; s.style.transform = "none"; });
     DROPS.forEach(([i, t0]) => {
-      const p = (u - t0) / 0.14;
+      const p = (u - t0) / DROP_DUR;
       if (p <= 0) return;
-      spans[i].style.opacity = p >= 1 ? 0 : FLICK[Math.min(5, Math.floor(p * 6))];
-      spans[i].style.width = widths[i] * (1 - outPow((p - 0.35) / 0.65, 3)) + "px";
+      const e = smooth(p);
+      spans[i].style.width = widths[i] * (1 - e) + "px";
+      spans[i].style.transform = `scaleX(${1 - e})`;
+      spans[i].style.opacity = p >= 1 ? 0 : 1 - 0.65 * clamp(p / 0.4) - 0.35 * clamp((p - 0.4) / 0.6);
     });
-    const bang = spans[8], pb = (u - 1.38) / 0.16;
-    bang.style.width = widths[8] * outPow(pb * 1.6, 3) + "px";
-    bang.style.opacity = clamp(pb * 3);
-    bang.style.transform = "none";
-    black.style.opacity = clamp((u - (OUTRO_DUR - 0.25)) / 0.25);
+    const bang = spans[8];
+    const on = v > -0.001;
+    bang.style.width = widths[8] * (on ? outPow((v + 0.034) / 0.067, 2) : 0) + "px";
+    bang.style.opacity = on ? 1 : 0;
+    bang.style.transform = on ? `scale(${lerp(0.3, 1, clamp(v / 0.033))},${lerp(1.5, 1, outPow(v / 0.067, 2))})` : "none";
+    black.style.opacity = clamp((u - 2.14) / 0.19);
   }
 
   // ---------- seek ----------
@@ -334,12 +346,15 @@
       if (s.card) ev.push({ t: s.card.t, k: "tick", v: 1 });
       if (s._lamp) s._lamp.ev.forEach((e) => { if (e.t < s.t1) ev.push(e); });
     });
-    if (outroT != null) ev.push({ t: outroT, k: "hit", v: 1 }, { t: outroT + 0.95, k: "strike", v: 1 }, { t: outroT + 1.38, k: "hit", v: 1 });
+    if (outroT != null) ev.push({ t: outroT, k: "hit", v: 1 }, { t: outroT + 0.95, k: "strike", v: 1 }, { t: outroT + 1.333, k: "hit", v: 1 });
     return ev.sort((a, b) => a.t - b.t);
   }
 
   window.seek = seek;
   window.EP_DURATION = DURATION;
   window.sfxEvents = sfxEvents;
+  // le fond de l'outro est une image CSS : la charger avant la première capture
+  const outroBg = new Image(); outroBg.src = "outro_bg.jpg";
+  loads.push(outroBg.decode().catch(() => {}));
   window.__ready = Promise.all([document.fonts.ready, ...loads]).then(() => { measure(); seek(0); return true; });
 })();
